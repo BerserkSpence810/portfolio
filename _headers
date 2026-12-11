@@ -1,0 +1,19 @@
+# Security headers for Cloudflare Pages. Docs: https://developers.cloudflare.com/pages/configuration/headers/
+# The CSP allows only files served from this site. If you add anything from another
+# domain (analytics, embeds, a CDN), it will be blocked until you update this policy.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+
+# Keep the pages.dev copies out of search results so only the main address is indexed.
+https://1031gigi.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.1031gigi.pages.dev/*
+  X-Robots-Tag: noindex

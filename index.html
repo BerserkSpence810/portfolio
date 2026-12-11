@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1031gigi | Software and security portfolio</title>
+<meta name="description" content="Portfolio of 1031gigi: Python projects and cybersecurity learning.">
+<meta name="theme-color" content="#141318">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1031gigi | Software and security portfolio">
+<meta property="og:description" content="Python projects and cybersecurity learning.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="grid" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">1031gigi<span class="caret" aria-hidden="true"></span></a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#security">Security</a>
+      <a href="#links">Links</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="pre">1031gigi<span class="caret" aria-hidden="true"></span></h1>
+      <p class="role pre">Developer, learning offensive security</p>
+      <p class="lede pre">I write software, mostly in Python, and I'm learning penetration testing through hands-on labs and bug bounty practice. Based in Australia.</p>
+      <div class="cta pre">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="https://github.com/BerserkSpence810" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+
+    <figure class="packet pre" id="packet" aria-labelledby="packet-cap">
+      <div class="packet-head">
+        <span class="packet-title">Packet anatomy</span>
+        <div class="layers" id="layers" role="group" aria-label="Highlight a layer"></div>
+      </div>
+      <div class="hex" id="hex" aria-hidden="true"></div>
+      <dl class="decoded" id="decoded"></dl>
+      <figcaption id="packet-cap">An HTTP request inside a TCP/IP packet, byte by byte. The addresses are from ranges reserved for documentation.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title" data-decrypt>Projects</h2>
+
+    <article class="project project-media">
+      <div class="project-body">
+        <p class="project-meta">HSC Software Engineering major project</p>
+        <h3>Industrial Capitalist</h3>
+        <p>A factory automation game. You extract resources, chain machines into production lines, and manage power, research and a rising pollution level. About 12,000 lines of Python across nine modules, with a user manual and a regression test suite.</p>
+        <div class="detail">
+          <h4>Detail</h4>
+          <p>Blueprints can be shared as text. A layout is serialised to JSON, compressed with zlib and base64-encoded behind a versioned <code>IC1</code> prefix, so a string from an older format is detected instead of being misread.</p>
+        </div>
+        <ul class="tags">
+          <li>Python</li><li>pygame-ce</li><li>JSON</li><li>zlib</li>
+        </ul>
+        <p class="project-links">
+          <a href="https://github.com/BerserkSpence810/Industrial_Capitalist" target="_blank" rel="noopener noreferrer">Source code</a>
+          <a href="https://github.com/BerserkSpence810/Industrial_Capitalist/blob/main/docs/MANUAL.md" target="_blank" rel="noopener noreferrer">User manual</a>
+        </p>
+      </div>
+      <a class="shot" href="assets/industrial-capitalist.png" target="_blank" rel="noopener">
+        <img src="assets/industrial-capitalist.png" width="1280" height="720" loading="lazy" decoding="async"
+             alt="Industrial Capitalist in play: connected machines on a grid, with capital, pollution and wind readouts across the top and a hotkey bar along the bottom.">
+      </a>
+    </article>
+
+    <article class="project">
+      <div class="project-body">
+        <p class="project-meta">HSC Software Engineering assessment task</p>
+        <h3>Movie Recommender</h3>
+        <p>A web app for searching movies, rating them and getting recommendations. Movie data comes from the TMDB API, ratings are stored in SQLite, and pages are rendered with Jinja2 templates.</p>
+        <div class="detail">
+          <h4>Detail</h4>
+          <p>Recommendations send your highest-rated movies to OpenAI's <code>gpt-4o-mini</code>, which returns a JSON list of titles. Each title is then searched on TMDB, so only movies that actually exist are shown. Queries are parameterised and ratings are validated to a 0 to 10 range with Pydantic.</p>
+        </div>
+        <ul class="tags">
+          <li>Python</li><li>FastAPI</li><li>SQLite</li><li>Jinja2</li><li>TMDB API</li><li>OpenAI API</li>
+        </ul>
+        <p class="project-links">
+          <a href="https://github.com/BerserkSpence810/MovieRecormender" target="_blank" rel="noopener noreferrer">Source code</a>
+        </p>
+      </div>
+      <div class="routes">
+        <p class="routes-title">Selected API routes</p>
+        <ul>
+          <li><span class="verb">GET</span> /api/search/movie</li>
+          <li><span class="verb">GET</span> /api/movie/{movieId}</li>
+          <li><span class="verb verb-w">POST</span> /api/ratings</li>
+          <li><span class="verb verb-w">PUT</span> /api/ratings/{rating_id}</li>
+          <li><span class="verb verb-w">DELETE</span> /api/ratings/{rating_id}</li>
+          <li><span class="verb">GET</span> /api/stats</li>
+          <li><span class="verb">GET</span> /api/recommendations</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="security-title">
+    <h2 id="security-title" data-decrypt>Security</h2>
+    <div class="split">
+      <p class="intro">I'm working toward penetration testing. Right now that means TryHackMe rooms, OverTheWire wargames, and manual web testing with Burp Suite Community on in-scope bug bounty programs.</p>
+      <div class="sec-list">
+        <a class="sec-item" href="https://tryhackme.com/p/ryanSec" target="_blank" rel="noopener noreferrer">
+          <span class="sec-name">TryHackMe</span>
+          <span class="sec-desc">My lab profile and completed rooms.</span>
+        </a>
+        <a class="sec-item" href="https://github.com/BerserkSpence810/portfolio" target="_blank" rel="noopener noreferrer">
+          <span class="sec-name">This website</span>
+          <span class="sec-desc">A static site with a strict Content-Security-Policy, no third-party requests and no cookies. The headers are in the repo's <code>_headers</code> file.</span>
+        </a>
+      </div>
+    </div>
+    <!--
+      CTF writeups: when you publish one, add it inside the list below and delete the "hidden" attribute.
+      <li><a href="writeups/bandit-0-10.html"><span class="wu-meta">OverTheWire, Dec 2026</span><span class="wu-title">Bandit levels 0 to 10</span></a></li>
+    -->
+    <div class="writeups" hidden>
+      <h3>CTF writeups</h3>
+      <ul class="wu-list"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <h2 id="stack-title" data-decrypt>Stack</h2>
+    <div class="about">
+      <dl class="stack">
+        <dt>Languages</dt><dd>Python, SQL, JavaScript, Java, C#, C++</dd>
+        <dt>Frameworks</dt><dd>FastAPI, pygame-ce, Jinja2</dd>
+        <dt>Security</dt><dd>Burp Suite Community, TryHackMe, OverTheWire</dd>
+        <dt>Tools</dt><dd>Git, GitHub, VS Code</dd>
+      </dl>
+      <div>
+        <h3 class="now-title">Currently</h3>
+        <ul class="now">
+          <li>Working through OverTheWire Bandit</li>
+          <li>Practising manual web testing with Burp Suite</li>
+          <li>Learning C# by writing Slime Rancher 2 mods</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="links" aria-labelledby="links-title">
+    <h2 id="links-title" data-decrypt>Links</h2>
+    <ul class="link-list">
+      <li>
+        <a class="lr" href="https://github.com/BerserkSpence810" target="_blank" rel="noopener noreferrer">
+          <span class="lr-name">GitHub</span>
+          <span class="lr-desc">Source code for my projects</span>
+          <svg class="lr-icon" width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="lr" href="https://tryhackme.com/p/ryanSec" target="_blank" rel="noopener noreferrer">
+          <span class="lr-name">TryHackMe</span>
+          <span class="lr-desc">Security labs</span>
+          <svg class="lr-icon" width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="lr" href="https://www.nexusmods.com/profile/1031gigi" target="_blank" rel="noopener noreferrer">
+          <span class="lr-name">Nexus Mods</span>
+          <span class="lr-desc">Game mods</span>
+          <svg class="lr-icon" width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>© 2026 1031gigi</span>
+  <a href="https://github.com/BerserkSpence810/portfolio" target="_blank" rel="noopener noreferrer">Site source</a>
+</footer>
+</body>
+</html>
