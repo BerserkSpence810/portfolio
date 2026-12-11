@@ -12,8 +12,8 @@
   Strict-Transport-Security: max-age=31536000
 
 # Keep the pages.dev copies out of search results so only the main address is indexed.
-https://1031gigi.pages.dev/*
+https://1031gigi.fffddsd62.workers.dev/*
   X-Robots-Tag: noindex
 
-https://:version.1031gigi.pages.dev/*
+https://1031gigi.fffddsd62.workers.dev/*
   X-Robots-Tag: noindex
