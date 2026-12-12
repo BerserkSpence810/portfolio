@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1031gigi | Software and security portfolio</title>
-<meta name="description" content="Portfolio of 1031gigi: Python projects and cybersecurity learning.">
+<meta name="description" content="Portfolio of 1031gigi: Python projects, reverse engineering and cybersecurity learning.">
 <meta name="theme-color" content="#141318">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="1031gigi | Software and security portfolio">
-<meta property="og:description" content="Python projects and cybersecurity learning.">
+<meta property="og:description" content="Python projects, reverse engineering and cybersecurity learning.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -55,6 +55,28 @@
 
   <section class="section" id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title" data-decrypt>Projects</h2>
+
+    <article class="project project-media">
+      <div class="project-body">
+        <p class="project-meta">Personal project, reverse engineering</p>
+        <h3>SN2-ESP</h3>
+        <p>A resource finder for Subnautica 2. It reads the game's memory from a separate process, without injecting anything, and draws markers over resource nodes. A terminal dashboard lists what's nearby with distance, direction and depth.</p>
+        <div class="detail">
+          <h4>Detail</h4>
+          <p>Nothing is hardcoded. It finds Unreal Engine's object and name tables by checking their structure in the executable's <code>.data</code> section, then resolves every field it needs by name through the engine's reflection data, so game patches don't break it. The detection is tested against a simulated UE5 process.</p>
+        </div>
+        <ul class="tags">
+          <li>Python</li><li>Win32 API</li><li>Unreal Engine 5</li><li>Reverse engineering</li>
+        </ul>
+        <p class="project-links">
+          <a href="https://github.com/BerserkSpence810/SN2-ESP" target="_blank" rel="noopener noreferrer">Source code</a>
+        </p>
+      </div>
+      <a class="shot" href="assets/sn2-esp.png" target="_blank" rel="noopener">
+        <img src="assets/sn2-esp.png" width="1280" height="618" loading="lazy" decoding="async"
+             alt="SN2-ESP terminal dashboard, shown with sample data: a table of nearby resources with distance, direction and depth, a bar chart of resource counts, and engine offsets.">
+      </a>
+    </article>
 
     <article class="project project-media">
       <div class="project-body">
