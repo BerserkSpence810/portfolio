@@ -9,7 +9,7 @@ Source for my portfolio site. It's plain HTML, CSS and JavaScript with no build 
 | `index.html` | All page content |
 | `styles.css` | Styles |
 | `app.js` | Small enhancements: the packet figure, heading animation, nav highlighting, background grid |
-| `_headers` | Security headers for Cloudflare Pages (CSP, nosniff, Referrer-Policy, Permissions-Policy, framing) |
+| `_headers` | Security headers (CSP, nosniff, Referrer-Policy, Permissions-Policy, framing) |
 | `404.html` | Not-found page |
 | `fonts/` | Self-hosted fonts (SIL Open Font License, licence files included) |
 | `assets/` | Screenshots |
@@ -22,4 +22,4 @@ Source for my portfolio site. It's plain HTML, CSS and JavaScript with no build 
 
 ## Running locally
 
-Open `index.html` in a browser, or serve the folder with `python -m http.server`. The `_headers` file only takes effect on Cloudflare Pages.
+Open `index.html` in a browser, or serve the folder with `python -m http.server`. `_headers` only applies once deployed on Cloudflare.

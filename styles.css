@@ -1,4 +1,4 @@
-/* Fonts are self-hosted (SIL Open Font License, see fonts/). No third-party requests. */
+/* self-hosted, licences in fonts/ */
 @font-face {
   font-family: "Hanken Grotesk";
   src: url("fonts/hanken-grotesk-var.woff2") format("woff2");
@@ -59,7 +59,7 @@ code { font-family: var(--mono); font-size: .88em; color: var(--text); backgroun
 .skip:focus { left: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Background: dot grid canvas plus one soft wash */
+/* Background */
 #grid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 body::before {
   content: ""; position: fixed; z-index: 0; pointer-events: none;
@@ -110,7 +110,7 @@ body::before {
 .btn-ghost { border: 1px solid var(--line); color: var(--text); }
 .btn-ghost:hover { border-color: var(--accent); transform: translateY(-1px); }
 
-/* Staged entrance. If the script never runs, content is shown after 2.5s anyway. */
+/* failsafe shows content if app.js never runs */
 .js .pre { opacity: 0; transform: translateY(14px); animation: failsafe 0s 2.5s forwards; }
 .js .pre.in { opacity: 1; transform: none; animation: none; transition: opacity .8s var(--ease), transform .8s var(--ease); }
 @keyframes failsafe { to { opacity: 1; transform: none; } }
@@ -281,6 +281,10 @@ html:not(.js) .packet { display: none; }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .pre { opacity: 1; transform: none; }
+  *, *::before, *::after { transition-property: opacity, color, background-color, border-color !important; }
+  .hero h1 .caret { animation: none; }
+  .js .pre { transform: none; }
+  .js .b { animation-name: fade-in; }
+  .btn-primary:hover, .btn-ghost:hover, .sec-item:hover, .shot:hover img, .lr:hover .lr-icon { transform: none; }
 }
+@keyframes fade-in { from { opacity: 0; } }

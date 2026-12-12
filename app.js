@@ -1,14 +1,7 @@
-/*
- * 1031gigi portfolio: progressive enhancements only.
- * All page content is static HTML. This script never writes HTML strings
- * (no innerHTML / insertAdjacentHTML / document.write), so the site can run
- * under a strict CSP with Trusted Types enforced. It stores nothing and
- * makes no network requests.
- */
+// no innerHTML anywhere, the CSP enforces trusted types
 (function () {
   'use strict';
 
-  // Loaded in <head> without defer so this class is set before first paint.
   document.documentElement.classList.add('js');
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,8 +14,7 @@
   }
 
   /* ---------- Packet anatomy figure ---------- */
-  // A valid Ethernet/IPv4/TCP frame (checksums verified) carrying an HTTP request line.
-  // Addresses: locally administered MACs, 192.168.0.0/16 and 203.0.113.0/24 (TEST-NET-3).
+  // real frame, checksums are valid. 203.0.113.0/24 is TEST-NET-3
   var LAYERS = [
     { key: 'eth', name: 'Ethernet', hex: '02 00 5e 10 00 aa 02 00 5e 10 00 bb 08 00',
       summary: '02:00:5e:10:00:bb to 02:00:5e:10:00:aa, type IPv4' },
@@ -93,10 +85,10 @@
       rows.forEach(function (r) { r.classList.toggle('on', r.dataset.layer === key); });
     }
 
-    // Auto-cycle through the layers while the figure is visible, until the visitor takes over.
+    // cycles until the visitor clicks a layer
     var idx = -1, timer = null, visible = false, hovering = false, userChose = false;
     function canCycle() {
-      return visible && !hovering && !userChose && !reduceMotion.matches && document.visibilityState === 'visible';
+      return visible && !hovering && !userChose && document.visibilityState === 'visible';
     }
     function tick() { idx = (idx + 1) % LAYERS.length; setActive(LAYERS[idx].key); }
     function update() {
@@ -125,7 +117,6 @@
       if (!fig.contains(e.relatedTarget)) { hovering = false; update(); }
     });
     document.addEventListener('visibilitychange', update);
-    reduceMotion.addEventListener('change', update);
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -146,7 +137,7 @@
     });
   }
 
-  /* ---------- Section headings: short scramble when first scrolled into view ---------- */
+  /* ---------- Heading scramble ---------- */
   var GLYPHS = '01<>/\\[]{}=+*#%';
   function scramble(node, duration) {
     var text = node.dataset.text;
@@ -176,7 +167,6 @@
       });
     }, { threshold: 0.8 });
     document.querySelectorAll('[data-decrypt]').forEach(function (h) {
-      // Screen readers get the real text; the animated copy is hidden from them.
       var text = h.textContent;
       var visual = el('span', 'scramble', text);
       visual.setAttribute('aria-hidden', 'true');
@@ -186,7 +176,7 @@
     });
   }
 
-  /* ---------- Nav: background on scroll, current section ---------- */
+  /* ---------- Nav ---------- */
   function initNav() {
     var nav = document.getElementById('nav');
     if (!nav) return;
@@ -210,7 +200,7 @@
     });
   }
 
-  /* ---------- Background dot grid that brightens near the pointer ---------- */
+  /* ---------- Dot grid ---------- */
   function initGrid() {
     var canvas = document.getElementById('grid');
     if (!canvas || !canvas.getContext) return;
@@ -218,7 +208,7 @@
     var GAP = 30, RADIUS = 180;
     var w = 0, h = 0, raf = 0;
     var target = { x: -1e4, y: -1e4 }, pos = { x: -1e4, y: -1e4 };
-    var interactive = !reduceMotion.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var interactive = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -244,7 +234,6 @@
         }
       }
     }
-    // The loop only runs while the glow is still easing toward the pointer.
     function step() {
       var dx = target.x - pos.x, dy = target.y - pos.y;
       if (Math.abs(dx) < 0.3 && Math.abs(dy) < 0.3) { raf = 0; return; }
@@ -258,7 +247,7 @@
     resize();
     if (!interactive) return;
     window.addEventListener('pointermove', function (e) {
-      if (pos.x < -9000) { pos.x = e.clientX; pos.y = e.clientY; }
+      if (pos.x < -9000) { pos.x = e.clientX; pos.y = e.clientY; draw(); }
       target.x = e.clientX; target.y = e.clientY;
       kick();
     }, { passive: true });
